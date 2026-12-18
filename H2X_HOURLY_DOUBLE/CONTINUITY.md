@@ -1,10 +1,10 @@
 # H2X Mission Continuity Anchor
 
-**Checkpoint:** H2X-CP-0002
+**Checkpoint:** H2X-CP-0003
 **Date:** 2026-12-18
 **Canonical repository:** manish91082-coder/aists-btcusdt-research-runner
 **Canonical folder:** H2X_HOURLY_DOUBLE/
-**Latest verified smoke run:** [50206589226 SUCCESS](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226)
+**Latest verified smoke run:** [50206722229 SUCCESS](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229)
 **User response language:** Normal Hindi / Hinglish.
 
 ## 1. User's immutable objective
@@ -54,7 +54,16 @@ This is an objective, not a market guarantee. No known trading process can guara
 - Collector now prioritizes the documented Binance public market-data-only host data-api.binance.vision.
 - First scheduled public snapshot is still pending. Do not claim a live data-collection run until its Actions run and committed snapshot are verified.
 
-## 4. Execution state at CP-0002
+## 3D. Latest verified implementation and test result
+- Latest code-validation workflow [50206722229](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229) completed SUCCESS on commit 9f4d70a0cc4f0f860a553aca294f3e0737a550d1.
+- H2X collector/math code compiled; 11/11 H2X tests passed.
+- Parent research suite: 48 tests passed. Required-document assertions passed. Protected-path audit found 0 deletion candidates.
+- Collector primary URL is the official public market-data-only host data-api.binance.vision.
+- Current Spot exchange metadata check showed BTCUSDT, ETHUSDT, BNBUSDT and SOLUSDT are TRADING/Spot-enabled, each with a 5 USDT minimum-notional filter. This is a time-sensitive snapshot, not an order authorization.
+- The scheduled H2X workflow is active, but first scheduled snapshot and committed JSONL output remain pending.
+- No private account access or exchange order occurred.
+
+## 4. Execution state at CP-0003
 - Live trading: DISABLED.
 - Private Binance credentials: NOT PRESENT / NOT REQUESTED.
 - Order placement: NOT IMPLEMENTED.

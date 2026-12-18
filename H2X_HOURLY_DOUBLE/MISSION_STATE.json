@@ -1,7 +1,7 @@
 {
   "project_id": "H2X_HOURLY_DOUBLE",
   "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
-  "checkpoint_id": "H2X-CP-0002",
+  "checkpoint_id": "H2X-CP-0003",
   "checkpoint_date": "2026-12-18",
   "canonical_repository": "manish91082-coder/aists-btcusdt-research-runner",
   "canonical_path": "H2X_HOURLY_DOUBLE/",
@@ -62,15 +62,18 @@
   },
   "latest_checkpoint": {
     "phase": "P1_PUBLIC_MARKET_DATA_READINESS",
-    "next_action": "Verify the first scheduled public market snapshot workflow, confirm each symbol's data quality and persistence, then start the 30-day observation window.",
+    "next_action": "Verify the first scheduled hourly public-data run and its committed JSONL snapshot; then begin the 30-day observation and historical-data validation.",
     "last_successful_market_snapshot": null,
     "last_successful_workflow_run": {
-      "run_id": 50206589226,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226",
+      "run_id": 50206722229,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229",
       "result": "success",
-      "commit_sha": "53fdd20f279a1fd7c0581c40dee32fceddcd3ddf"
+      "commit_sha": "9f4d70a0cc4f0f860a553aca294f3e0737a550d1",
+      "h2x_unit_tests": "11/11 passed",
+      "parent_deterministic_tests": "48 passed",
+      "protected_path_audit": "0 deletion candidates"
     },
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-ci-success-50206589226.md"
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-smoke-success-50206722229.md"
   },
   "ci_history": [
     {
@@ -103,6 +106,21 @@
       "parent_document_check": "PASS",
       "protected_path_audit": "PASS",
       "parent_research_compile_and_tests": "PASS"
+    },
+    {
+      "run_id": 50206722229,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229",
+      "result": "SUCCESS",
+      "h2x_unit_tests": "PASS",
+      "h2x_tests_passed": 11,
+      "h2x_tests_total": 11,
+      "parent_unit_tests": "PASS",
+      "parent_tests_passed": 48,
+      "document_validation": "PASS",
+      "protected_path_audit": "PASS",
+      "deletion_candidates": 0,
+      "market_snapshot_collected": false,
+      "orders_placed": 0
     }
   ]
 }
