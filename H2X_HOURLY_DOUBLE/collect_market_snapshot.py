@@ -74,6 +74,21 @@ def parse_closed_klines(rows: list[list[object]], server_time_ms: int) -> list[d
             "quote_volume": quote_volume,
         })
     candles.sort(key=lambda candle: int(candle["open_time_ms"]))
+    previous_open_time: int | None = None
+    for candle in candles:
+        open_time = int(candle["open_time_ms"])
+        close_time = int(candle["close_time_ms"])
+        if open_time % 60_000 != 0:
+            raise ValueError("One-minute candle open time is off the UTC minute grid")
+        if close_time != open_time + 59_999:
+            raise ValueError("One-minute candle close time does not match its interval")
+        if previous_open_time is not None:
+            delta = open_time - previous_open_time
+            if delta == 0:
+                raise ValueError("Duplicate one-minute candle timestamp")
+            if delta != 60_000:
+                raise ValueError("Gap or out-of-order interval in one-minute candles")
+        previous_open_time = open_time
     return candles[-60:]
 
 

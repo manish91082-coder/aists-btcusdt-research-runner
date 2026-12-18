@@ -1,6 +1,6 @@
 # H2X Mission Continuity Anchor
 
-**Checkpoint:** H2X-CP-0003
+**Checkpoint:** H2X-CP-0004
 **Date:** 2026-12-18
 **Canonical repository:** manish91082-coder/aists-btcusdt-research-runner
 **Canonical folder:** H2X_HOURLY_DOUBLE/
@@ -63,7 +63,13 @@ This is an objective, not a market guarantee. No known trading process can guara
 - The scheduled H2X workflow is active, but first scheduled snapshot and committed JSONL output remain pending.
 - No private account access or exchange order occurred.
 
-## 4. Execution state at CP-0003
+## 3E. Candle integrity hardening in progress
+- Collector validation now checks UTC minute-grid alignment, exact one-minute close time, duplicate timestamps, missing intervals and out-of-order candles.
+- Tests cover each case.
+- Main smoke workflow now watches the H2X hourly workflow file itself and validates its cron, write permission and collector reference.
+- These additions are committed under H2X-CP-0004; the CI rerun is pending. Do not mark the added checks as passed until a successful run is confirmed.
+
+## 4. Execution state at CP-0004
 - Live trading: DISABLED.
 - Private Binance credentials: NOT PRESENT / NOT REQUESTED.
 - Order placement: NOT IMPLEMENTED.

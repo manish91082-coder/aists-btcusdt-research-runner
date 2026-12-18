@@ -32,6 +32,7 @@ on:
       - ".github/workflows/btcusdt-multimonth-history-integrity.yml"
       - "CURRENT_PROJECT_KEEP_PATHS.txt"
       - ".github/workflows/crypto-target-smoke.yml"
+      - ".github/workflows/h2x-hourly-market-watch.yml"
       - ".github/workflows/github-actions-request-bridge.yml"
   pull_request:
     paths:
@@ -52,6 +53,7 @@ on:
       - ".github/workflows/btcusdt-supabase-upload-canary.yml"
       - ".github/workflows/btcusdt-multimonth-history-integrity.yml"
       - ".github/workflows/crypto-target-smoke.yml"
+      - ".github/workflows/h2x-hourly-market-watch.yml"
       - ".github/workflows/github-actions-request-bridge.yml"
   workflow_dispatch:
 
@@ -98,6 +100,7 @@ jobs:
               "H2X_HOURLY_DOUBLE/OPERATING_RULES.md",
               "H2X_HOURLY_DOUBLE/RESEARCH_PLAN.md",
               "H2X_HOURLY_DOUBLE/MISSION_STATE.json",
+              ".github/workflows/h2x-hourly-market-watch.yml",
           ]
           for name in required:
               path = Path(name)
@@ -106,6 +109,10 @@ jobs:
           state = json.loads(Path("H2X_HOURLY_DOUBLE/MISSION_STATE.json").read_text())
           assert state["objective"]["initial_capital_usdt"] == 10.0, "H2X initial capital drift"
           assert state["objective"]["hourly_multiplier"] == 2.0, "H2X multiplier drift"
+          hourly_workflow = Path(".github/workflows/h2x-hourly-market-watch.yml").read_text(encoding="utf-8")
+          assert 'cron: "17 * * * *"' in hourly_workflow, "H2X hourly cron drift"
+          assert "contents: write" in hourly_workflow, "H2X snapshot workflow needs Git contents write permission"
+          assert "collect_market_snapshot.py" in hourly_workflow, "H2X scheduled collector step missing"
 
           literal_checks = [
               ("README.md", "1,061,120.54 USDT"),

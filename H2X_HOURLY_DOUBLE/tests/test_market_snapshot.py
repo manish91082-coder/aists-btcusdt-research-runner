@@ -17,6 +17,37 @@ class SnapshotValidationTests(unittest.TestCase):
         self.assertEqual(len(parsed), 60)
         self.assertEqual(parsed[-1]["open_time_ms"], 59 * 60_000)
 
+    def test_gap_in_closed_candles_is_rejected(self):
+        rows = []
+        for minute in range(62):
+            if minute == 30:
+                continue
+            open_time = minute * 60_000
+            close_time = open_time + 59_999
+            rows.append([open_time, "10", "11", "9", "10.5", "2", close_time, "21"])
+        with self.assertRaisesRegex(ValueError, "Gap"):
+            parse_closed_klines(rows, server_time_ms=62 * 60_000)
+
+    def test_duplicate_closed_candle_is_rejected(self):
+        rows = []
+        for minute in range(61):
+            open_time = minute * 60_000
+            close_time = open_time + 59_999
+            rows.append([open_time, "10", "11", "9", "10.5", "2", close_time, "21"])
+        rows.append(rows[30])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            parse_closed_klines(rows, server_time_ms=62 * 60_000)
+
+    def test_malformed_close_time_is_rejected(self):
+        row = [0, "10", "11", "9", "10.5", "2", 60_000, "21"]
+        with self.assertRaisesRegex(ValueError, "close time"):
+            parse_closed_klines([row], server_time_ms=120_000)
+
+    def test_off_grid_open_time_is_rejected(self):
+        row = [1, "10", "11", "9", "10.5", "2", 60_000, "21"]
+        with self.assertRaisesRegex(ValueError, "minute grid"):
+            parse_closed_klines([row], server_time_ms=120_000)
+
     def test_spread_bps(self):
         self.assertEqual(spread_bps(100.0, 100.1), 9.995002)
 

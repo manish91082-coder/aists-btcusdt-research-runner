@@ -1,7 +1,7 @@
 {
   "project_id": "H2X_HOURLY_DOUBLE",
   "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
-  "checkpoint_id": "H2X-CP-0003",
+  "checkpoint_id": "H2X-CP-0004",
   "checkpoint_date": "2026-12-18",
   "canonical_repository": "manish91082-coder/aists-btcusdt-research-runner",
   "canonical_path": "H2X_HOURLY_DOUBLE/",
@@ -61,8 +61,8 @@
     "public_market_data_primary_host": "https://data-api.binance.vision"
   },
   "latest_checkpoint": {
-    "phase": "P1_PUBLIC_MARKET_DATA_READINESS",
-    "next_action": "Verify the first scheduled hourly public-data run and its committed JSONL snapshot; then begin the 30-day observation and historical-data validation.",
+    "phase": "P1_PUBLIC_MARKET_DATA_INTEGRITY",
+    "next_action": "Verify the expanded CI suite after strict candle gap/duplicate/close-time validation; then verify the first scheduled public JSONL snapshot.",
     "last_successful_market_snapshot": null,
     "last_successful_workflow_run": {
       "run_id": 50206722229,
@@ -73,7 +73,7 @@
       "parent_deterministic_tests": "48 passed",
       "protected_path_audit": "0 deletion candidates"
     },
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-smoke-success-50206722229.md"
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-candle-integrity-hardening.md"
   },
   "ci_history": [
     {
@@ -122,5 +122,13 @@
       "market_snapshot_collected": false,
       "orders_placed": 0
     }
-  ]
+  ],
+  "collector_integrity_rules": {
+    "candle_interval_ms": 60000,
+    "minimum_closed_candles": 60,
+    "require_minute_grid_alignment": true,
+    "require_exact_close_time": true,
+    "reject_duplicate_timestamps": true,
+    "reject_gaps_or_out_of_order": true
+  }
 }
