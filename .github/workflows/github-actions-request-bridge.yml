@@ -1,12 +1,9 @@
 name: GitHub Actions request bridge
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
   push:
-    branches: [main]
-    paths:
-      - "execution_requests/*.json"
-  pull_request:
-    paths:
-      - ".github/workflows/github-actions-request-bridge.yml"
+    branches:
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 jobs:
