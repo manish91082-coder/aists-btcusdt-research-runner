@@ -1,22 +1,9 @@
 name: BTCUSDT full historical archive collection
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
-  workflow_dispatch:
-    inputs:
-      start_month:
-        description: Earliest requested UTC month (YYYY-MM)
-        required: true
-        default: "2017-08"
-        type: string
-      end_month:
-        description: Latest requested UTC month (YYYY-MM)
-        required: true
-        default: "2026-09"
-        type: string
-      include_funding:
-        description: Include USDⓈ-M funding archives
-        required: true
-        default: true
-        type: boolean
+  push:
+    branches:
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 jobs:
