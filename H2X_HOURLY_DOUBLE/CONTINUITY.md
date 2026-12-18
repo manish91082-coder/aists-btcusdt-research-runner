@@ -1,0 +1,63 @@
+# H2X Mission Continuity Anchor
+
+**Checkpoint:** H2X-CP-0001
+**Date:** 2026-12-18
+**Canonical repository:** manish91082-coder/aists-btcusdt-research-runner
+**Canonical folder:** H2X_HOURLY_DOUBLE/
+**User response language:** Normal Hindi / Hinglish.
+
+## 1. User's immutable objective
+User's stated mission: trade on Binance with initial capital 10 USDT and double the capital every hour: 10 → 20 → 40 → 80 → 160 → ...
+
+Machine-readable source of truth: MISSION_STATE.json.
+
+Operational definition:
+1. At each UTC hour start, record reconciled starting equity.
+2. Target for that hour = 2.00 × starting equity.
+3. At hour close, compare against net realized/liquidation equity after commissions, spread and estimated exit costs.
+4. Only fully closed and reconciled account balance counts. Unrealized P&L is excluded.
+5. Record HIT or MISSED. A missed hour breaks the consecutive-hit streak. Never rewrite history or claim a missed target was reached.
+6. The next hour's target is twice its actual starting equity. Also retain the original 10 × 2^n ladder as the strict uninterrupted-mission reference.
+
+This is an objective, not a market guarantee. No known trading process can guarantee +100% net return in every hour. The system may test the objective, but must not invent profitability or force risk to make the numbers look achieved.
+
+## 2. Repository audit and scope separation
+- Existing research repository: aists-btcusdt-research-runner.
+- Its root-level documents describe a separate 1,000 USDT → 1,061,120.54 USDT research objective. Preserve that project unchanged.
+- Existing crypto-trading-bot-ai-based README advertises large historical results, but H2X has not independently reproduced its source datasets, fee assumptions, point-in-time universe, train/test split, fills or results. Treat those claims as UNVERIFIED until an independent audit reproduces them.
+- H2X is isolated under this folder. Do not reuse another repository's strategy/result as proven evidence without its exact commit, dataset checksums, parameters, execution assumptions and test report.
+
+## 3. Verified checkpoint facts
+- Located and read the AISTS README, project status, project details, AI architecture, master research log, math helper, cleanup allowlist and smoke workflow.
+- The parent project's own status says strategy profitability is not established and live trading is not authorized.
+- A Binance Spot BTCUSDT exchange-metadata snapshot checked in the preceding research turn reported status TRADING and minimum notional 5 USDT. This is one pair and one dated snapshot; query current filters for every symbol and before any future order.
+- Binance's official fee page observed on 2026-12-18 shows regular-user Spot maker/taker at 0.100% / 0.100%; its BNB-discount column shows 0.075% / 0.075% for eligible regular users. Apply only the fee schedule actually applicable to the account.
+- The current session has public market-data access only. No private account balance or trading permissions have been verified.
+
+## 4. Execution state at CP-0001
+- Live trading: DISABLED.
+- Private Binance credentials: NOT PRESENT / NOT REQUESTED.
+- Order placement: NOT IMPLEMENTED.
+- Strategy edge: NOT ESTABLISHED.
+- Probability of hitting 2× every hour: UNKNOWN; no guarantee.
+- Market-data collector: bootstrap implementation; schedule must be confirmed by a successful workflow run.
+- Capital ledger: no live account balance verified; 10 USDT is the mission's stated starting assumption, not a verified exchange balance.
+
+## 5. Zero-cost infrastructure policy
+1. GitHub public repository, standard GitHub Actions runners, Git continuity and small JSONL logs.
+2. Binance public REST endpoints for public market metadata and candles.
+3. Official Binance Public Data archives for personal, non-production historical research only, respecting their dataset terms.
+4. Python standard library for deterministic validation, maths and simulation.
+5. Add a free database only if Git storage becomes inadequate and the free-tier quotas and inactivity rules are checked.
+
+No paid VPS, paid market feed, paid LLM API, hosted private runner, local laptop dependency or secret-bearing third-party service is required for the initial research phase. "Free" does not mean unlimited or permanent.
+
+## 6. Continuity rules for every future turn
+- Read this file and MISSION_STATE.json first.
+- Read PROJECT_STATUS_HI.md and the latest execution record before deciding the next task.
+- Verify the latest GitHub commit and workflow status; do not rely only on chat history.
+- After each meaningful execution, update status, mission state and a dated execution log together.
+- Never mark work complete without a commit/run/result URL or reproducible test output.
+- Keep the 2×/hour target unchanged unless the user changes it.
+- Replies to the user must remain in normal Hindi/Hinglish.
+- Do not ask the user to repeat known project constraints.

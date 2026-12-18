@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - "H2X_HOURLY_DOUBLE/*.py"
+      - "H2X_HOURLY_DOUBLE/*.md"
+      - "H2X_HOURLY_DOUBLE/MISSION_STATE.json"
+      - "H2X_HOURLY_DOUBLE/tests/**"
       - "crypto_target/**"
       - "tests_crypto_target/**"
       - "tests_crypto_target/test_execution_receipt.py"
@@ -31,6 +35,10 @@ on:
       - ".github/workflows/github-actions-request-bridge.yml"
   pull_request:
     paths:
+      - "H2X_HOURLY_DOUBLE/*.py"
+      - "H2X_HOURLY_DOUBLE/*.md"
+      - "H2X_HOURLY_DOUBLE/MISSION_STATE.json"
+      - "H2X_HOURLY_DOUBLE/tests/**"
       - "crypto_target/**"
       - "tests_crypto_target/**"
       - "scripts/cleanup_current_project.py"
@@ -63,6 +71,11 @@ jobs:
           python-version: "3.12"
       - name: Compile research and maintenance helpers
         run: python -m py_compile crypto_target/research_math.py scripts/cleanup_current_project.py scripts/write_execution_receipt.py
+      - name: Compile and test H2X isolated mission
+        run: |
+          set -euo pipefail
+          python -m py_compile H2X_HOURLY_DOUBLE/math_engine.py H2X_HOURLY_DOUBLE/collect_market_snapshot.py
+          python -m unittest discover -s H2X_HOURLY_DOUBLE/tests -v
       - name: Check required project documents
         run: |
           set -euo pipefail
@@ -76,6 +89,12 @@ jobs:
             CURRENT_PROJECT_KEEP_PATHS.txt; do
             test -s "$file" || { echo "Missing or empty required file: $file"; exit 1; }
           done
+          for file in H2X_HOURLY_DOUBLE/README.md H2X_HOURLY_DOUBLE/CONTINUITY.md H2X_HOURLY_DOUBLE/PROJECT_STATUS_HI.md H2X_HOURLY_DOUBLE/OPERATING_RULES.md H2X_HOURLY_DOUBLE/RESEARCH_PLAN.md H2X_HOURLY_DOUBLE/MISSION_STATE.json; do
+            test -s "$file" || { echo "Missing or empty H2X file: $file"; exit 1; }
+          done
+          python -m json.tool H2X_HOURLY_DOUBLE/MISSION_STATE.json > /dev/null
+          grep -q '"initial_capital_usdt": 10.0' H2X_HOURLY_DOUBLE/MISSION_STATE.json
+          grep -q '"hourly_multiplier": 2.0' H2X_HOURLY_DOUBLE/MISSION_STATE.json
           grep -q "1,061,120.54 USDT" README.md
           grep -q "1,061,120.54 USDT" CRYPTO_10CR_PROJECT_DETAILS.md
           grep -q "1,061,120.54 USDT" CRYPTO_10CR_PROJECT_STATUS.md

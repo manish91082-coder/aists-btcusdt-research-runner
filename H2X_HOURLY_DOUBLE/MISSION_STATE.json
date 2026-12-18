@@ -1,0 +1,59 @@
+{
+  "project_id": "H2X_HOURLY_DOUBLE",
+  "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
+  "checkpoint_id": "H2X-CP-0001",
+  "checkpoint_date": "2026-12-18",
+  "canonical_repository": "manish91082-coder/aists-btcusdt-research-runner",
+  "canonical_path": "H2X_HOURLY_DOUBLE/",
+  "response_language": "normal Hindi/Hinglish",
+  "objective": {
+    "initial_capital_usdt": 10.0,
+    "hourly_multiplier": 2.0,
+    "required_hourly_net_return_pct": 100.0,
+    "hour_boundary_timezone": "UTC",
+    "target_definition": "At each completed UTC hour, net realized/liquidation equity must be at least 2.0 times reconciled equity at that hour's start.",
+    "strict_reference_ladder": "initial_capital_usdt * hourly_multiplier ** completed_hours",
+    "miss_policy": "Record MISSED; reset consecutive-hit streak; never rewrite the historical result.",
+    "profit_measurement": "After commissions, spread and estimated liquidation costs; unrealized PnL excluded.",
+    "status": "OBJECTIVE_LOCKED_NOT_VERIFIED"
+  },
+  "operating_mode": "PUBLIC_MARKET_DATA_AND_PAPER_RESEARCH_ONLY",
+  "live_trading_enabled": false,
+  "order_placement_enabled": false,
+  "private_api_credentials_configured": false,
+  "leverage": 1,
+  "product_scope": "Binance Spot only for initial research",
+  "symbols_initial_watchlist": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT"],
+  "risk_controls_for_future_paper_and_review": {
+    "max_risk_per_trade_fraction": 0.0025,
+    "max_daily_loss_fraction": 0.01,
+    "max_peak_to_trough_drawdown_fraction": 0.03,
+    "max_concurrent_positions": 1,
+    "max_position_fraction_of_equity": 0.5,
+    "martingale": false,
+    "averaging_down": false,
+    "forced_hourly_entry": false,
+    "stop_on_stale_or_invalid_data": true,
+    "stop_on_equity_reconciliation_mismatch": true
+  },
+  "verification": {
+    "historical_backtest": "NOT_STARTED_FOR_H2X",
+    "out_of_sample_validation": "NOT_STARTED",
+    "forward_paper_validation": "NOT_STARTED",
+    "strategy_edge": "NOT_ESTABLISHED",
+    "live_pilot": "NOT_AUTHORIZED"
+  },
+  "infrastructure": {
+    "preferred_resources": ["GitHub public repository", "GitHub Actions standard hosted runner", "Binance public Spot REST API", "Python standard library"],
+    "paid_services_allowed": false,
+    "local_laptop_dependency": false,
+    "snapshot_storage": "H2X_HOURLY_DOUBLE/data/snapshots/YYYY-MM-DD.jsonl"
+  },
+  "latest_checkpoint": {
+    "phase": "P0_BOOTSTRAP",
+    "next_action": "Commit bootstrap, run deterministic tests, verify first hourly public-data workflow.",
+    "last_successful_market_snapshot": null,
+    "last_successful_workflow_run": null,
+    "last_execution_log": null
+  }
+}

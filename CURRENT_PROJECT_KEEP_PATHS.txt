@@ -20,6 +20,8 @@ tests_crypto_target/
 scripts/cleanup_current_project.py
 scripts/write_execution_receipt.py
 execution_logs/
+H2X_HOURLY_DOUBLE/
+.github/workflows/h2x-hourly-market-watch.yml
 .github/workflows/hd03-data-integrity.yml
 scripts/acquire_validate_hd03.py
 tests_crypto_target/test_hd03_data.py
