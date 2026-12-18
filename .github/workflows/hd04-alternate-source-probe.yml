@@ -1,13 +1,10 @@
 name: HD-04 alternate-source bounded probe
 
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
   push:
     branches:
-      - research/hd04-alternate-source-probe
-    paths:
-      - "scripts/probe_hd04_alternate_sources.py"
-      - ".github/workflows/hd04-alternate-source-probe.yml"
-
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 
