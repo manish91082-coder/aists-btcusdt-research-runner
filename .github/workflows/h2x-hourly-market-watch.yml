@@ -1,10 +1,10 @@
 name: H2X hourly public market watch (research only)
 
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
-  schedule:
-    - cron: "17 * * * *"
-  workflow_dispatch:
-
+  push:
+    branches:
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: write
 
