@@ -1,8 +1,10 @@
 name: Repository Cleanup Preview
 
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
-  workflow_dispatch:
-
+  push:
+    branches:
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 
