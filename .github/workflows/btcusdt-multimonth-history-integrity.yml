@@ -1,47 +1,9 @@
 name: BTCUSDT multi-month history integrity and baseline
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
   push:
     branches:
-      - research/hd04-alternate-source-probe
-      - research/candidate-baselines-clean
-    paths:
-      - ".github/workflows/btcusdt-multimonth-history-integrity.yml"
-      - "scripts/acquire_validate_btcusdt_history.py"
-      - "scripts/prepare_btcusdt_research_dataset.py"
-      - "scripts/backtest_btcusdt_baseline.py"
-      - "scripts/backtest_btcusdt_candidate_baselines.py"
-  workflow_dispatch:
-    inputs:
-      start_month:
-        description: Inclusive UTC month (YYYY-MM)
-        required: true
-        default: "2026-07"
-        type: string
-      end_month:
-        description: Inclusive UTC month (YYYY-MM)
-        required: true
-        default: "2026-09"
-        type: string
-      initial_equity:
-        description: Illustrative starting quote-currency equity
-        required: true
-        default: "1000"
-        type: string
-      fee_bps:
-        description: Illustrative fee per fill in basis points
-        required: true
-        default: "10"
-        type: string
-      spread_bps:
-        description: Illustrative full spread in basis points
-        required: true
-        default: "2"
-        type: string
-      slippage_bps:
-        description: Illustrative slippage per fill in basis points
-        required: true
-        default: "5"
-        type: string
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 jobs:
