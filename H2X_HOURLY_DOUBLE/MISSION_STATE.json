@@ -7,9 +7,9 @@
   "canonical_path": "H2X_HOURLY_DOUBLE/",
   "response_language": "normal Hindi/Hinglish",
   "objective": {
-    "initial_capital_usdt": 10.0,
-    "hourly_multiplier": 2.0,
-    "required_hourly_net_return_pct": 100.0,
+    "initial_capital_usdt": 10,
+    "hourly_multiplier": 2,
+    "required_hourly_net_return_pct": 100,
     "hour_boundary_timezone": "UTC",
     "target_definition": "At each completed UTC hour, net realized/liquidation equity must be at least 2.0 times reconciled equity at that hour's start.",
     "strict_reference_ladder": "initial_capital_usdt * hourly_multiplier ** completed_hours",
@@ -23,7 +23,12 @@
   "private_api_credentials_configured": false,
   "leverage": 1,
   "product_scope": "Binance Spot only for initial research",
-  "symbols_initial_watchlist": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT"],
+  "symbols_initial_watchlist": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT"
+  ],
   "risk_controls_for_future_paper_and_review": {
     "max_risk_per_trade_fraction": 0.0025,
     "max_daily_loss_fraction": 0.01,
@@ -44,16 +49,32 @@
     "live_pilot": "NOT_AUTHORIZED"
   },
   "infrastructure": {
-    "preferred_resources": ["GitHub public repository", "GitHub Actions standard hosted runner", "Binance public Spot REST API", "Python standard library"],
+    "preferred_resources": [
+      "GitHub public repository",
+      "GitHub Actions standard hosted runner",
+      "Binance public Spot REST API",
+      "Python standard library"
+    ],
     "paid_services_allowed": false,
     "local_laptop_dependency": false,
     "snapshot_storage": "H2X_HOURLY_DOUBLE/data/snapshots/YYYY-MM-DD.jsonl"
   },
   "latest_checkpoint": {
     "phase": "P0_BOOTSTRAP",
-    "next_action": "Commit bootstrap, run deterministic tests, verify first hourly public-data workflow.",
+    "next_action": "Verify smoke rerun after correcting the spread test expectation; then verify first scheduled market snapshot and begin historical data research.",
     "last_successful_market_snapshot": null,
     "last_successful_workflow_run": null,
-    "last_execution_log": null
-  }
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-bootstrap-ci-run-50206154951.md"
+  },
+  "ci_history": [
+    {
+      "run_id": 50206154951,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206154951",
+      "result": "FAILURE",
+      "tests_passed": 9,
+      "tests_total": 10,
+      "failure": "test fixture expected 9.995005 bps; implementation returned 9.995002 bps",
+      "correction": "Updated fixture expectation to 9.995002; awaiting rerun"
+    }
+  ]
 }

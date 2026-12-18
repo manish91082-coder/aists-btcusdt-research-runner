@@ -15,7 +15,7 @@ class SnapshotValidationTests(unittest.TestCase):
         self.assertEqual(parsed[-1]["open_time_ms"], 59 * 60_000)
 
     def test_spread_bps(self):
-        self.assertEqual(spread_bps(100.0, 100.1), 9.995005)
+        self.assertEqual(spread_bps(100.0, 100.1), 9.995002)
 
     def test_invalid_bid_ask_rejected(self):
         with self.assertRaises(ValueError):

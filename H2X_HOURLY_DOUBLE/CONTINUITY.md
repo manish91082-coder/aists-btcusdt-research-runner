@@ -34,6 +34,12 @@ This is an objective, not a market guarantee. No known trading process can guara
 - Binance's official fee page observed on 2026-12-18 shows regular-user Spot maker/taker at 0.100% / 0.100%; its BNB-discount column shows 0.075% / 0.075% for eligible regular users. Apply only the fee schedule actually applicable to the account.
 - The current session has public market-data access only. No private account balance or trading permissions have been verified.
 
+## 3A. CI failure and transparent correction
+- First smoke run [50206154951](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206154951) completed with failure: 9 of 10 tests passed.
+- The single failure was a wrong expected value in the test fixture, not a collector calculation failure. For bid 100.0 and ask 100.1, spread calculation rounded to 6 decimals is 9.995002 bps; the fixture expected 9.995005.
+- Corrected the test expectation to 9.995002. The follow-up CI rerun must pass before this bootstrap can be called CI-verified.
+- No market snapshot was produced by the failed smoke run and no trade/order was placed.
+
 ## 4. Execution state at CP-0001
 - Live trading: DISABLED.
 - Private Binance credentials: NOT PRESENT / NOT REQUESTED.

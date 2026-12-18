@@ -19,14 +19,20 @@
 |---|---|
 | 2×/hour objective and definitions | LOCKED |
 | Continuity and governance | BOOTSTRAP |
-| Deterministic hourly math | IMPLEMENTED, CI pending |
-| Public Binance snapshot collector | IMPLEMENTED, first run pending |
+| Deterministic hourly math | Implemented; first CI found one incorrect test expectation, fixed in follow-up; rerun pending |
+| Public Binance snapshot collector | Implemented; scheduled workflow active, first run pending |
 | Hourly GitHub Actions workflow | ADDED, first run pending |
 | Historical dataset integrity | NOT STARTED |
 | Cost-aware strategy backtest | NOT STARTED |
 | Out-of-sample edge | NOT ESTABLISHED |
 | Forward paper trading | NOT STARTED |
 | Live trading | DISABLED |
+
+## CI audit and correction
+- First smoke run: [50206154951](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206154951) failed in the H2X test step: 9/10 tests passed.
+- Failure was only the fixture's expected spread value: the implementation correctly returned 9.995002 bps for bid 100.0 / ask 100.1, while the test incorrectly expected 9.995005.
+- Corrected the expected value to 9.995002; full rerun is pending and H2X is not CI-verified until it passes.
+- No public market snapshot was collected by this failed smoke run; no orders were placed.
 
 ## Zero-cost operations
 - GitHub Actions standard runner, public repository.
