@@ -1,25 +1,10 @@
 name: BTCUSDT official archive coverage inventory
 
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
   push:
     branches:
-      - research/hd04-alternate-source-probe
-    paths:
-      - ".github/workflows/btcusdt-archive-coverage-inventory.yml"
-      - "scripts/probe_btcusdt_archive_coverage.py"
-  workflow_dispatch:
-    inputs:
-      start_month:
-        description: First month to check (YYYY-MM)
-        required: true
-        default: "2017-08"
-        type: string
-      end_month:
-        description: Last month to check (YYYY-MM)
-        required: true
-        default: "2026-09"
-        type: string
-
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 
