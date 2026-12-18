@@ -1,14 +1,10 @@
 name: BTCUSDT one-month archive logging canary
 
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
   push:
     branches:
-      - research/hd04-alternate-source-probe
-    paths:
-      - ".github/workflows/btcusdt-archive-canary.yml"
-      - "scripts/collect_btcusdt_full_history.py"
-  workflow_dispatch:
-
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 
