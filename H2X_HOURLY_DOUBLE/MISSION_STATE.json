@@ -61,10 +61,10 @@
   },
   "latest_checkpoint": {
     "phase": "P0_BOOTSTRAP",
-    "next_action": "Verify smoke rerun after correcting the spread test expectation; then verify first scheduled market snapshot and begin historical data research.",
+    "next_action": "Run the smoke suite with the diagnostic Python document checker; fix the exact failing parent-document invariant without weakening any requirement.",
     "last_successful_market_snapshot": null,
     "last_successful_workflow_run": null,
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-bootstrap-ci-run-50206154951.md"
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-ci-run-50206346423.md"
   },
   "ci_history": [
     {
@@ -75,6 +75,17 @@
       "tests_total": 10,
       "failure": "test fixture expected 9.995005 bps; implementation returned 9.995002 bps",
       "correction": "Updated fixture expectation to 9.995002; awaiting rerun"
+    },
+    {
+      "run_id": 50206346423,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206346423",
+      "result": "FAILURE",
+      "h2x_unit_tests": "PASS",
+      "h2x_tests_passed": 10,
+      "h2x_tests_total": 10,
+      "parent_document_check": "FAILURE",
+      "failure_detail": "The previous shell grep validator exited non-zero; logs did not reveal the precise failed invariant. Replaced with a Python checker that emits the exact failed marker.",
+      "correction": "Added diagnostic Python validator; full rerun pending"
     }
   ]
 }

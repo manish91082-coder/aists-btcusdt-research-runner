@@ -79,39 +79,58 @@ jobs:
       - name: Check required project documents
         run: |
           set -euo pipefail
-          for file in \
-            README.md \
-            CRYPTO_10CR_PROJECT_DETAILS.md \
-            CRYPTO_10CR_PROJECT_STATUS.md \
-            CRYPTO_10CR_RESEARCH_LOG_HI.md \
-            AI_AUTONOMOUS_TRADING_ARCHITECTURE.md \
-            END_TO_END_EXECUTION_PLAN_HI.md \
-            CURRENT_PROJECT_KEEP_PATHS.txt; do
-            test -s "$file" || { echo "Missing or empty required file: $file"; exit 1; }
-          done
-          for file in H2X_HOURLY_DOUBLE/README.md H2X_HOURLY_DOUBLE/CONTINUITY.md H2X_HOURLY_DOUBLE/PROJECT_STATUS_HI.md H2X_HOURLY_DOUBLE/OPERATING_RULES.md H2X_HOURLY_DOUBLE/RESEARCH_PLAN.md H2X_HOURLY_DOUBLE/MISSION_STATE.json; do
-            test -s "$file" || { echo "Missing or empty H2X file: $file"; exit 1; }
-          done
-          python -m json.tool H2X_HOURLY_DOUBLE/MISSION_STATE.json > /dev/null
-          grep -q '"initial_capital_usdt": 10.0' H2X_HOURLY_DOUBLE/MISSION_STATE.json
-          grep -q '"hourly_multiplier": 2.0' H2X_HOURLY_DOUBLE/MISSION_STATE.json
-          grep -q "1,061,120.54 USDT" README.md
-          grep -q "1,061,120.54 USDT" CRYPTO_10CR_PROJECT_DETAILS.md
-          grep -q "1,061,120.54 USDT" CRYPTO_10CR_PROJECT_STATUS.md
-          grep -q "1,061,120.54 USDT" CRYPTO_10CR_RESEARCH_LOG_HI.md
-          grep -q "1,061,120.54 USDT" AI_AUTONOMOUS_TRADING_ARCHITECTURE.md
-          grep -q "1,061,120.54 USDT" END_TO_END_EXECUTION_PLAN_HI.md
-          grep -q "HD-03" END_TO_END_EXECUTION_PLAN_HI.md
-          grep -q "END_TO_END_EXECUTION_PLAN_HI.md" README.md
-          grep -q "NOT ESTABLISHED" CRYPTO_10CR_PROJECT_STATUS.md
-          grep -q "UNKNOWN" CRYPTO_10CR_PROJECT_STATUS.md
-          if grep -Eiq "expanded.*(currently )?pending" README.md CRYPTO_10CR_PROJECT_DETAILS.md CRYPTO_10CR_PROJECT_STATUS.md; then
-            echo "A core project document still labels the expanded CI result as pending."
-            exit 1
-          fi
-          grep -Eq "actions/runs/[0-9]+" README.md
-          grep -Eq "actions/runs/[0-9]+" CRYPTO_10CR_PROJECT_DETAILS.md
-          grep -Eq "actions/runs/[0-9]+" CRYPTO_10CR_PROJECT_STATUS.md
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          required = [
+              "README.md",
+              "CRYPTO_10CR_PROJECT_DETAILS.md",
+              "CRYPTO_10CR_PROJECT_STATUS.md",
+              "CRYPTO_10CR_RESEARCH_LOG_HI.md",
+              "AI_AUTONOMOUS_TRADING_ARCHITECTURE.md",
+              "END_TO_END_EXECUTION_PLAN_HI.md",
+              "CURRENT_PROJECT_KEEP_PATHS.txt",
+              "H2X_HOURLY_DOUBLE/README.md",
+              "H2X_HOURLY_DOUBLE/CONTINUITY.md",
+              "H2X_HOURLY_DOUBLE/PROJECT_STATUS_HI.md",
+              "H2X_HOURLY_DOUBLE/OPERATING_RULES.md",
+              "H2X_HOURLY_DOUBLE/RESEARCH_PLAN.md",
+              "H2X_HOURLY_DOUBLE/MISSION_STATE.json",
+          ]
+          for name in required:
+              path = Path(name)
+              if not path.is_file() or not path.stat().st_size:
+                  raise SystemExit(f"FAIL: missing/empty required document: {name}")
+          state = json.loads(Path("H2X_HOURLY_DOUBLE/MISSION_STATE.json").read_text())
+          assert state["objective"]["initial_capital_usdt"] == 10.0, "H2X initial capital drift"
+          assert state["objective"]["hourly_multiplier"] == 2.0, "H2X multiplier drift"
+
+          literal_checks = [
+              ("README.md", "1,061,120.54 USDT"),
+              ("CRYPTO_10CR_PROJECT_DETAILS.md", "1,061,120.54 USDT"),
+              ("CRYPTO_10CR_PROJECT_STATUS.md", "1,061,120.54 USDT"),
+              ("CRYPTO_10CR_RESEARCH_LOG_HI.md", "1,061,120.54 USDT"),
+              ("AI_AUTONOMOUS_TRADING_ARCHITECTURE.md", "1,061,120.54 USDT"),
+              ("END_TO_END_EXECUTION_PLAN_HI.md", "1,061,120.54 USDT"),
+              ("END_TO_END_EXECUTION_PLAN_HI.md", "HD-03"),
+              ("README.md", "END_TO_END_EXECUTION_PLAN_HI.md"),
+              ("CRYPTO_10CR_PROJECT_STATUS.md", "NOT ESTABLISHED"),
+              ("CRYPTO_10CR_PROJECT_STATUS.md", "UNKNOWN"),
+          ]
+          for name, needle in literal_checks:
+              content = Path(name).read_text(encoding="utf-8")
+              if needle not in content:
+                  raise SystemExit(f"FAIL: required marker {needle!r} missing from {name}")
+          for name in ["README.md", "CRYPTO_10CR_PROJECT_DETAILS.md", "CRYPTO_10CR_PROJECT_STATUS.md"]:
+              content = Path(name).read_text(encoding="utf-8")
+              if re.search(r"expanded.*(currently )?pending", content, re.IGNORECASE):
+                  raise SystemExit(f"FAIL: stale expanded-pending marker found in {name}")
+              if not re.search(r"actions/runs/[0-9]+", content):
+                  raise SystemExit(f"FAIL: no recorded Actions run URL in {name}")
+          print("PASS: required docs, locked target markers, H2X mission state, stale-status checks and evidence links.")
+          PY
       - name: Verify repository has no files outside the committed keep-list
         run: |
           set -euo pipefail

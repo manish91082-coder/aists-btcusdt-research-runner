@@ -40,6 +40,11 @@ This is an objective, not a market guarantee. No known trading process can guara
 - Corrected the test expectation to 9.995002. The follow-up CI rerun must pass before this bootstrap can be called CI-verified.
 - No market snapshot was produced by the failed smoke run and no trade/order was placed.
 
+## 3B. Follow-up CI result and diagnostic hardening
+- Run [50206346423](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206346423): H2X Python compilation passed and all 10/10 H2X unit tests passed.
+- The full smoke workflow still failed in the separate parent-document validation step. The exact shell check was not identified from the log, so the validator has been replaced with equivalent explicit Python assertions that print the precise failing invariant. Requirements are not being removed or relaxed.
+- Full smoke rerun is pending. Keep parent project status separate; do not mark the full CI green yet.
+
 ## 4. Execution state at CP-0001
 - Live trading: DISABLED.
 - Private Binance credentials: NOT PRESENT / NOT REQUESTED.

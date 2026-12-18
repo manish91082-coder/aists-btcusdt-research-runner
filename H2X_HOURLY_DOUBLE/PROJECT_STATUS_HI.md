@@ -19,7 +19,7 @@
 |---|---|
 | 2×/hour objective and definitions | LOCKED |
 | Continuity and governance | BOOTSTRAP |
-| Deterministic hourly math | Implemented; first CI found one incorrect test expectation, fixed in follow-up; rerun pending |
+| Deterministic hourly math | 10/10 H2X unit tests PASS; parent document-check step requires diagnostic correction |
 | Public Binance snapshot collector | Implemented; scheduled workflow active, first run pending |
 | Hourly GitHub Actions workflow | ADDED, first run pending |
 | Historical dataset integrity | NOT STARTED |
@@ -33,6 +33,11 @@
 - Failure was only the fixture's expected spread value: the implementation correctly returned 9.995002 bps for bid 100.0 / ask 100.1, while the test incorrectly expected 9.995005.
 - Corrected the expected value to 9.995002; full rerun is pending and H2X is not CI-verified until it passes.
 - No public market snapshot was collected by this failed smoke run; no orders were placed.
+
+## CI audit and correction
+- Run [50206154951](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206154951): H2X unit-test step failed 9/10 because the fixture's expected spread value was wrong; expected value corrected from 9.995005 to 9.995002 bps.
+- Follow-up [50206346423](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206346423): all 10/10 H2X tests passed, including Python compile; the separate parent document-check step failed and was replaced with a Python validator that prints the precise failed invariant. Full smoke rerun pending.
+- Neither smoke run collects market data or places orders.
 
 ## Zero-cost operations
 - GitHub Actions standard runner, public repository.
