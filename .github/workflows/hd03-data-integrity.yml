@@ -1,14 +1,10 @@
 name: HD-03 September 2026 market-data integrity
 
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
   push:
-    branches: [main]
-    paths:
-      - "scripts/acquire_validate_hd03.py"
-      - "tests_crypto_target/test_hd03_data.py"
-      - ".github/workflows/hd03-data-integrity.yml"
-  workflow_dispatch:
-
+    branches:
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 
