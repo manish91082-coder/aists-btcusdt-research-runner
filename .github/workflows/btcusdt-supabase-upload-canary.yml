@@ -1,17 +1,9 @@
 name: BTCUSDT Supabase one-month upload canary
+# PAUSED 2026-12-18: old repository automation frozen by project-owner request.
 on:
-  workflow_dispatch:
-    inputs:
-      month:
-        description: One UTC month to collect, verify, and persist
-        required: true
-        default: "2026-09"
-        type: string
-      include_funding:
-        description: Include USDⓈ-M funding archive when available
-        required: true
-        default: true
-        type: boolean
+  push:
+    branches:
+      - "__paused_old_repository_2026_12_18__"
 permissions:
   contents: read
 jobs:
