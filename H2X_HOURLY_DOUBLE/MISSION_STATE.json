@@ -1,10 +1,10 @@
 {
   "project_id": "H2X_HOURLY_DOUBLE",
   "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
-  "checkpoint_id": "H2X-CP-0005",
+  "checkpoint_id": "H2X-CP-0006",
   "checkpoint_date": "2026-12-18",
-  "canonical_repository": "manish91082-coder/aists-btcusdt-research-runner",
-  "canonical_path": "H2X_HOURLY_DOUBLE/",
+  "canonical_repository": "manish91082-coder/h2x-hourly-double-binance",
+  "canonical_path": "/",
   "response_language": "normal Hindi/Hinglish",
   "objective": {
     "initial_capital_usdt": 10,
@@ -17,7 +17,7 @@
     "profit_measurement": "After commissions, spread and estimated liquidation costs; unrealized PnL excluded.",
     "status": "OBJECTIVE_LOCKED_NOT_VERIFIED"
   },
-  "operating_mode": "PUBLIC_MARKET_DATA_AND_PAPER_RESEARCH_ONLY",
+  "operating_mode": "FROZEN_ARCHIVE_PENDING_DEDICATED_REPOSITORY",
   "live_trading_enabled": false,
   "order_placement_enabled": false,
   "private_api_credentials_configured": false,
@@ -48,7 +48,10 @@
     "strategy_edge": "NOT_ESTABLISHED",
     "live_pilot": "NOT_AUTHORIZED",
     "snapshot_collector_unit_validation": "PASS_15_OF_15",
-    "scheduled_market_snapshot": "PENDING"
+    "scheduled_market_snapshot": "DISABLED_IN_OLD_REPOSITORY",
+    "repository_isolation": "PENDING_DESTINATION_REPOSITORY_CREATION",
+    "old_repository_workflows": "14_OF_14_TRIGGER_BLOCKS_PAUSED",
+    "active_old_repository_runs": "ZERO_AT_VERIFICATION"
   },
   "infrastructure": {
     "preferred_resources": [
@@ -63,8 +66,8 @@
     "public_market_data_primary_host": "https://data-api.binance.vision"
   },
   "latest_checkpoint": {
-    "phase": "P1_PUBLIC_MARKET_DATA_INTEGRITY_VERIFIED",
-    "next_action": "Verify first scheduled public hourly snapshot and Git persistence; then start the 30-day observation window and historical archive integrity research.",
+    "phase": "REPOSITORY_ISOLATION_AND_OLD_WORKFLOW_PAUSE",
+    "next_action": "Create empty public repository h2x-hourly-double-binance under manish91082-coder, then migrate H2X-only files and verify new-repo CI/workflow.",
     "last_successful_market_snapshot": null,
     "last_successful_workflow_run": {
       "run_id": 50207147238,
@@ -75,7 +78,7 @@
       "parent_tests": "48/48 passed",
       "cleanup_deletion_candidates": 0
     },
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-candle-integrity-ci-success-50207147238.md"
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-old-repository-workflow-freeze.md"
   },
   "ci_history": [
     {
@@ -133,5 +136,7 @@
     "reject_duplicate_timestamps": true,
     "reject_gaps_or_out_of_order": true,
     "unit_validation": "PASS"
-  }
+  },
+  "archival_repository": "manish91082-coder/aists-btcusdt-research-runner",
+  "scheduled_market_watch_enabled": false
 }
