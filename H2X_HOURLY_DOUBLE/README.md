@@ -1,35 +1,28 @@
 # H2X: 10 USDT → 2× per UTC hour
 
-**Status:** Research bootstrap. No strategy is proven. Live trading is disabled.
+**Repository state:** FROZEN ARCHIVE — pending transfer to a dedicated repository.
+**Intended destination:** manish91082-coder/h2x-hourly-double-binance (not yet created).
+**Old repository automation:** PAUSED. Do not resume H2X or prior research workflows here.
 
 ## Locked objective
-Start with 10 USDT. At the end of every completed UTC hour, net realized/liquidation equity must be at least 2.00× the reconciled equity at that hour's start. The illustrative ladder is 10 → 20 → 40 → 80 → 160 → 320 USDT.
+Start with 10 USDT. At the end of every completed UTC hour, net realized/reconciled equity must be at least 2.00× the equity at that hour's start. Reference ladder: 10 → 20 → 40 → 80 → 160 → 320 USDT. Fees, spread and liquidation/exit costs count; unrealized profit does not. This is a mission objective, not a guarantee.
 
-A missed hour is recorded as MISSED and breaks the consecutive-hit streak. Fees, spread and estimated exit costs are deducted. Unrealized profit does not count. This is a hard objective, not a forecast or a guaranteed market outcome.
+## Separation requirement
+H2X must live in its own GitHub repository, completely separate from prior research and projects. This copy is preserved only as an archival transfer source until the new repository exists. Do not perform further strategy development, scheduled data collection or execution here.
 
-## Scope separation
-This sub-project is isolated inside the existing aists-btcusdt-research-runner repository. The parent repository's separate 1,000 USDT → ₹10-crore-equivalent research objective is not changed. Never merge the two target ledgers or overwrite their continuity files.
+## What this archive contains
+- Mission objective and operating rules.
+- Continuity anchor and machine-readable state.
+- Deterministic hourly target math.
+- Public Binance market-data collector.
+- Unit tests and research validation plan.
+- Prior dated execution logs.
 
-## First implementation
-The first automated component is an hourly public-data collector using Binance Spot public REST endpoints. It records market-state snapshots for BTCUSDT, ETHUSDT, BNBUSDT and SOLUSDT. It does not generate orders, connect to a private account, or claim a strategy edge.
+## Old repository freeze
+On 2026-12-18, all 14 workflow files in the old repository were changed to use only a push filter on the unreachable branch `__paused_old_repository_2026_12_18__`. Schedule, manual dispatch, pull-request and normal-main-push triggers are removed. No workflow files, code, data or Git history were deleted. At the time of verification, there were zero queued/in-progress Actions runs.
 
-## Zero-cost-first stack
-- Public GitHub repository and standard GitHub Actions runner.
-- Binance public market-data REST endpoints; no API key for public endpoints.
-- Python standard library only for the first collector and tests.
-- Compact daily JSONL snapshots committed under data/snapshots/.
-- No paid database, VPS, trading API or LLM API in the initial research phase.
+## One-time destination setup
+Create an empty public GitHub repository named `h2x-hourly-double-binance` under `manish91082-coder`. Then transfer this folder's contents into the new repository root, set its own continuity and CI, and restore only H2X's public-data workflow. Never re-enable old-research workflows.
 
-Standard GitHub-hosted runners are free for public repositories; storage quotas and schedule reliability still have limits. The project therefore keeps compact daily snapshots in Git instead of relying on indefinite artifact retention.
-
-## Project files
-- CONTINUITY.md: continuity anchor and handoff rules.
-- PROJECT_STATUS_HI.md: current status in Hinglish.
-- MISSION_STATE.json: machine-readable source of truth.
-- OPERATING_RULES.md: risk and governance restrictions.
-- RESEARCH_PLAN.md: ordered research gates.
-- math_engine.py: deterministic hourly target calculations.
-- collect_market_snapshot.py: public data collector, no trading capability.
-
-## Hard safety boundary
-The objective cannot override the risk engine. No forced trade, Martingale, averaging down, borrowing, margin, Futures leverage or live orders in this phase. Live trading stays disabled until evidence gates pass and separate deployment authorization is given.
+## Safety
+No forced trades, Martingale, averaging down, borrowing, margin or leverage. Live trading stays disabled until independent research gates and separate authorization pass.
