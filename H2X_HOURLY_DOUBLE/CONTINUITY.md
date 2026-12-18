@@ -1,9 +1,10 @@
 # H2X Mission Continuity Anchor
 
-**Checkpoint:** H2X-CP-0001
+**Checkpoint:** H2X-CP-0002
 **Date:** 2026-12-18
 **Canonical repository:** manish91082-coder/aists-btcusdt-research-runner
 **Canonical folder:** H2X_HOURLY_DOUBLE/
+**Latest verified smoke run:** [50206589226 SUCCESS](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226)
 **User response language:** Normal Hindi / Hinglish.
 
 ## 1. User's immutable objective
@@ -45,7 +46,15 @@ This is an objective, not a market guarantee. No known trading process can guara
 - The full smoke workflow still failed in the separate parent-document validation step. The exact shell check was not identified from the log, so the validator has been replaced with equivalent explicit Python assertions that print the precise failing invariant. Requirements are not being removed or relaxed.
 - Full smoke rerun is pending. Keep parent project status separate; do not mark the full CI green yet.
 
-## 4. Execution state at CP-0001
+## 3C. Successful full smoke verification
+- Run [50206589226](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226) completed SUCCESS on commit 53fdd20f279a1fd7c0581c40dee32fceddcd3ddf.
+- H2X Python compilation and 10/10 unit tests passed.
+- Parent document checks, protected-path audit, HD-03/HD-04 Python compilation and parent research deterministic tests passed.
+- The earlier failed runs remain in the log history as required.
+- Collector now prioritizes the documented Binance public market-data-only host data-api.binance.vision.
+- First scheduled public snapshot is still pending. Do not claim a live data-collection run until its Actions run and committed snapshot are verified.
+
+## 4. Execution state at CP-0002
 - Live trading: DISABLED.
 - Private Binance credentials: NOT PRESENT / NOT REQUESTED.
 - Order placement: NOT IMPLEMENTED.

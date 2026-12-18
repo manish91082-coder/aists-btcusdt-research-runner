@@ -1,7 +1,7 @@
 # H2X Project Status — Hindi/Hinglish
 
-**Checkpoint:** H2X-CP-0001 | **Date:** 18 December 2026
-**Phase:** P0 — Canonical continuity and safe bootstrap
+**Checkpoint:** H2X-CP-0002 | **Date:** 18 December 2026
+**Phase:** P1 — Public market-data collection readiness
 
 ## Mission
 10 USDT se start karke har complete UTC hour mein us hour ke start ki reconciled equity ka 2× net realized target. Example: 10 → 20 → 40 → 80. Yeh fixed mission objective hai, guaranteed return ya forecast nahi.
@@ -18,8 +18,8 @@
 | Workstream | Status |
 |---|---|
 | 2×/hour objective and definitions | LOCKED |
-| Continuity and governance | BOOTSTRAP |
-| Deterministic hourly math | 10/10 H2X unit tests PASS; parent document-check step requires diagnostic correction |
+| Continuity and governance | CANONICAL FILES COMMITTED |
+| Deterministic tests and full smoke | PASS: 10/10 H2X tests; parent docs and protected paths passed |
 | Public Binance snapshot collector | Implemented; scheduled workflow active, first run pending |
 | Hourly GitHub Actions workflow | ADDED, first run pending |
 | Historical dataset integrity | NOT STARTED |
@@ -38,6 +38,13 @@
 - Run [50206154951](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206154951): H2X unit-test step failed 9/10 because the fixture's expected spread value was wrong; expected value corrected from 9.995005 to 9.995002 bps.
 - Follow-up [50206346423](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206346423): all 10/10 H2X tests passed, including Python compile; the separate parent document-check step failed and was replaced with a Python validator that prints the precise failed invariant. Full smoke rerun pending.
 - Neither smoke run collects market data or places orders.
+
+## Latest verified CI checkpoint
+- Full smoke run [50206589226](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226) **SUCCESS** on commit 53fdd20f279a1fd7c0581c40dee32fceddcd3ddf.
+- H2X Python compilation passed and 10/10 unit tests passed.
+- Parent document assertions, cleanup allowlist audit (0 unprotected tracked-file deletion candidates), HD-03/HD-04 compile checks and parent deterministic tests all passed.
+- Earlier failed runs are retained in execution logs; they are not erased.
+- Collector now prioritizes Binance's documented unauthenticated market-data-only REST host, data-api.binance.vision. First scheduled market snapshot is still pending.
 
 ## Zero-cost operations
 - GitHub Actions standard runner, public repository.

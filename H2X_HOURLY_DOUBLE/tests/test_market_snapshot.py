@@ -1,9 +1,12 @@
 import unittest
 
-from H2X_HOURLY_DOUBLE.collect_market_snapshot import parse_closed_klines, spread_bps
+from H2X_HOURLY_DOUBLE.collect_market_snapshot import API_HOSTS, parse_closed_klines, spread_bps
 
 
 class SnapshotValidationTests(unittest.TestCase):
+    def test_documented_public_market_data_host_is_primary(self):
+        self.assertEqual(API_HOSTS[0], "https://data-api.binance.vision")
+
     def test_closed_candle_filter_excludes_active_candle(self):
         rows = []
         for minute in range(61):

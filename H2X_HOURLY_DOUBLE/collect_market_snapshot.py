@@ -14,6 +14,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API_HOSTS = (
+    "https://data-api.binance.vision",
     "https://api.binance.com",
     "https://api-gcp.binance.com",
     "https://api1.binance.com",

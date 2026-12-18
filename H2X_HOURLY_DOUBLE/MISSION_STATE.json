@@ -1,7 +1,7 @@
 {
   "project_id": "H2X_HOURLY_DOUBLE",
   "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
-  "checkpoint_id": "H2X-CP-0001",
+  "checkpoint_id": "H2X-CP-0002",
   "checkpoint_date": "2026-12-18",
   "canonical_repository": "manish91082-coder/aists-btcusdt-research-runner",
   "canonical_path": "H2X_HOURLY_DOUBLE/",
@@ -57,14 +57,20 @@
     ],
     "paid_services_allowed": false,
     "local_laptop_dependency": false,
-    "snapshot_storage": "H2X_HOURLY_DOUBLE/data/snapshots/YYYY-MM-DD.jsonl"
+    "snapshot_storage": "H2X_HOURLY_DOUBLE/data/snapshots/YYYY-MM-DD.jsonl",
+    "public_market_data_primary_host": "https://data-api.binance.vision"
   },
   "latest_checkpoint": {
-    "phase": "P0_BOOTSTRAP",
-    "next_action": "Run the smoke suite with the diagnostic Python document checker; fix the exact failing parent-document invariant without weakening any requirement.",
+    "phase": "P1_PUBLIC_MARKET_DATA_READINESS",
+    "next_action": "Verify the first scheduled public market snapshot workflow, confirm each symbol's data quality and persistence, then start the 30-day observation window.",
     "last_successful_market_snapshot": null,
-    "last_successful_workflow_run": null,
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-ci-run-50206346423.md"
+    "last_successful_workflow_run": {
+      "run_id": 50206589226,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226",
+      "result": "success",
+      "commit_sha": "53fdd20f279a1fd7c0581c40dee32fceddcd3ddf"
+    },
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-ci-success-50206589226.md"
   },
   "ci_history": [
     {
@@ -86,6 +92,17 @@
       "parent_document_check": "FAILURE",
       "failure_detail": "The previous shell grep validator exited non-zero; logs did not reveal the precise failed invariant. Replaced with a Python checker that emits the exact failed marker.",
       "correction": "Added diagnostic Python validator; full rerun pending"
+    },
+    {
+      "run_id": 50206589226,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226",
+      "result": "SUCCESS",
+      "h2x_unit_tests": "PASS",
+      "h2x_tests_passed": 10,
+      "h2x_tests_total": 10,
+      "parent_document_check": "PASS",
+      "protected_path_audit": "PASS",
+      "parent_research_compile_and_tests": "PASS"
     }
   ]
 }
