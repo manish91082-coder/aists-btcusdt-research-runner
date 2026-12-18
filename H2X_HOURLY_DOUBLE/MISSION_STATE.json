@@ -1,142 +1,55 @@
 {
   "project_id": "H2X_HOURLY_DOUBLE",
   "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
-  "checkpoint_id": "H2X-CP-0006",
+  "checkpoint_id": "H2X-CP-0008",
   "checkpoint_date": "2026-12-18",
-  "canonical_repository": "manish91082-coder/h2x-hourly-double-binance",
-  "canonical_path": "/",
+  "document_role": "ARCHIVAL_POINTER_ONLY",
+  "canonical_repository": "manish91082-coder/h2x-hourly-double-binance-",
+  "canonical_repository_url": "https://github.com/manish91082-coder/h2x-hourly-double-binance-",
+  "canonical_path": "H2X_HOURLY_DOUBLE/",
+  "archival_repository": "manish91082-coder/aists-btcusdt-research-runner",
+  "operating_mode": "FROZEN_ARCHIVE_REFERENCE_ONLY",
   "response_language": "normal Hindi/Hinglish",
   "objective": {
     "initial_capital_usdt": 10,
     "hourly_multiplier": 2,
     "required_hourly_net_return_pct": 100,
     "hour_boundary_timezone": "UTC",
-    "target_definition": "At each completed UTC hour, net realized/liquidation equity must be at least 2.0 times reconciled equity at that hour's start.",
-    "strict_reference_ladder": "initial_capital_usdt * hourly_multiplier ** completed_hours",
-    "miss_policy": "Record MISSED; reset consecutive-hit streak; never rewrite the historical result.",
-    "profit_measurement": "After commissions, spread and estimated liquidation costs; unrealized PnL excluded.",
-    "status": "OBJECTIVE_LOCKED_NOT_VERIFIED"
-  },
-  "operating_mode": "FROZEN_ARCHIVE_PENDING_DEDICATED_REPOSITORY",
-  "live_trading_enabled": false,
-  "order_placement_enabled": false,
-  "private_api_credentials_configured": false,
-  "leverage": 1,
-  "product_scope": "Binance Spot only for initial research",
-  "symbols_initial_watchlist": [
-    "BTCUSDT",
-    "ETHUSDT",
-    "BNBUSDT",
-    "SOLUSDT"
-  ],
-  "risk_controls_for_future_paper_and_review": {
-    "max_risk_per_trade_fraction": 0.0025,
-    "max_daily_loss_fraction": 0.01,
-    "max_peak_to_trough_drawdown_fraction": 0.03,
-    "max_concurrent_positions": 1,
-    "max_position_fraction_of_equity": 0.5,
-    "martingale": false,
-    "averaging_down": false,
-    "forced_hourly_entry": false,
-    "stop_on_stale_or_invalid_data": true,
-    "stop_on_equity_reconciliation_mismatch": true
+    "target_definition": "At each completed UTC hour, net realized/reconciled equity >= 2x that hour's reconciled starting equity.",
+    "status": "OBJECTIVE_LOCKED_NOT_VERIFIED",
+    "profit_measurement": "After commissions, spread, slippage and estimated exit costs; unrealized PnL excluded."
   },
   "verification": {
-    "historical_backtest": "NOT_STARTED_FOR_H2X",
+    "destination_repository": "CREATED_AND_VERIFIED",
+    "migration": "H2X_ONLY_FILES_MIGRATED",
+    "destination_ci_first": {
+      "run_id": 50226699735,
+      "result": "SUCCESS",
+      "tests": "15/15",
+      "url": "https://github.com/manish91082-coder/h2x-hourly-double-binance-/actions/runs/50226699735"
+    },
+    "destination_ci_followup": {
+      "run_id": 50226848826,
+      "result": "SUCCESS",
+      "url": "https://github.com/manish91082-coder/h2x-hourly-double-binance-/actions/runs/50226848826"
+    },
+    "destination_h2x_ci_workflow": "ACTIVE",
+    "destination_hourly_public_data_workflow": "ACTIVE",
+    "first_market_snapshot": "PENDING",
+    "historical_backtest": "NOT_STARTED",
     "out_of_sample_validation": "NOT_STARTED",
-    "forward_paper_validation": "NOT_STARTED",
     "strategy_edge": "NOT_ESTABLISHED",
-    "live_pilot": "NOT_AUTHORIZED",
-    "snapshot_collector_unit_validation": "PASS_15_OF_15",
-    "scheduled_market_snapshot": "DISABLED_IN_OLD_REPOSITORY",
-    "repository_isolation": "PENDING_DESTINATION_REPOSITORY_CREATION",
-    "old_repository_workflows": "14_OF_14_TRIGGER_BLOCKS_PAUSED",
-    "active_old_repository_runs": "ZERO_AT_VERIFICATION"
+    "forward_paper_validation": "NOT_STARTED",
+    "live_trading": "DISABLED"
   },
-  "infrastructure": {
-    "preferred_resources": [
-      "GitHub public repository",
-      "GitHub Actions standard hosted runner",
-      "Binance public Spot REST API",
-      "Python standard library"
-    ],
-    "paid_services_allowed": false,
-    "local_laptop_dependency": false,
-    "snapshot_storage": "H2X_HOURLY_DOUBLE/data/snapshots/YYYY-MM-DD.jsonl",
-    "public_market_data_primary_host": "https://data-api.binance.vision"
+  "old_repository_controls": {
+    "workflow_files": 14,
+    "paused_trigger_blocks": "14/14",
+    "h2x_market_watch": "PAUSED",
+    "active_runs_at_freeze_verification": 0,
+    "source_history_deleted": false
   },
-  "latest_checkpoint": {
-    "phase": "REPOSITORY_ISOLATION_AND_OLD_WORKFLOW_PAUSE",
-    "next_action": "Create empty public repository h2x-hourly-double-binance under manish91082-coder, then migrate H2X-only files and verify new-repo CI/workflow.",
-    "last_successful_market_snapshot": null,
-    "last_successful_workflow_run": {
-      "run_id": 50207147238,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50207147238",
-      "result": "success",
-      "commit_sha": "46362e2e89f03e06f67f0ce9a9b2a956dc4a3f00",
-      "h2x_unit_tests": "15/15 passed",
-      "parent_tests": "48/48 passed",
-      "cleanup_deletion_candidates": 0
-    },
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-old-repository-workflow-freeze.md"
-  },
-  "ci_history": [
-    {
-      "run_id": 50206154951,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206154951",
-      "result": "FAILURE",
-      "tests_passed": 9,
-      "tests_total": 10,
-      "failure": "test fixture expected 9.995005 bps; implementation returned 9.995002 bps",
-      "correction": "Updated fixture expectation to 9.995002; awaiting rerun"
-    },
-    {
-      "run_id": 50206346423,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206346423",
-      "result": "FAILURE",
-      "h2x_unit_tests": "PASS",
-      "h2x_tests_passed": 10,
-      "h2x_tests_total": 10,
-      "parent_document_check": "FAILURE",
-      "failure_detail": "The previous shell grep validator exited non-zero; logs did not reveal the precise failed invariant. Replaced with a Python checker that emits the exact failed marker.",
-      "correction": "Added diagnostic Python validator; full rerun pending"
-    },
-    {
-      "run_id": 50206589226,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206589226",
-      "result": "SUCCESS",
-      "h2x_unit_tests": "PASS",
-      "h2x_tests_passed": 10,
-      "h2x_tests_total": 10,
-      "parent_document_check": "PASS",
-      "protected_path_audit": "PASS",
-      "parent_research_compile_and_tests": "PASS"
-    },
-    {
-      "run_id": 50206722229,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229",
-      "result": "SUCCESS",
-      "h2x_unit_tests": "PASS",
-      "h2x_tests_passed": 11,
-      "h2x_tests_total": 11,
-      "parent_unit_tests": "PASS",
-      "parent_tests_passed": 48,
-      "document_validation": "PASS",
-      "protected_path_audit": "PASS",
-      "deletion_candidates": 0,
-      "market_snapshot_collected": false,
-      "orders_placed": 0
-    }
-  ],
-  "collector_integrity_rules": {
-    "candle_interval_ms": 60000,
-    "minimum_closed_candles": 60,
-    "require_minute_grid_alignment": true,
-    "require_exact_close_time": true,
-    "reject_duplicate_timestamps": true,
-    "reject_gaps_or_out_of_order": true,
-    "unit_validation": "PASS"
-  },
-  "archival_repository": "manish91082-coder/aists-btcusdt-research-runner",
-  "scheduled_market_watch_enabled": false
+  "no_private_account_credentials": true,
+  "no_orders_placed": true,
+  "next_action": "Continue exclusively from the canonical destination repository."
 }
