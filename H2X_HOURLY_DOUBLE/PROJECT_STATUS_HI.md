@@ -1,68 +1,70 @@
 # H2X Project Status — Hindi/Hinglish
 
-**Checkpoint:** H2X-CP-0004 | **Date:** 18 December 2026  
-**Phase:** P1 — Public market-data integrity hardening  
+**Checkpoint:** H2X-CP-0005 | **Date:** 18 December 2026  
+**Phase:** P1 — Public market-data integrity validated  
 **Canonical repo:** [aists-btcusdt-research-runner](https://github.com/manish91082-coder/aists-btcusdt-research-runner)  
 **H2X folder:** H2X_HOURLY_DOUBLE/
 
 ## Mission lock
 
-10 USDT se start karke har completed UTC hour mein us hour ke start ki reconciled equity ka **2.00× net realized target**. Reference ladder: 10 → 20 → 40 → 80 → 160 → 320. Target fixed hai; guaranteed market outcome nahi.
+10 USDT se start karke har completed UTC hour mein us hour ke start ki reconciled equity ka **2.00× net realized target**. Reference ladder: 10 → 20 → 40 → 80 → 160 → 320. Target fixed hai, lekin guaranteed market outcome nahi.
 
-## Verified baseline
+## Verified status
 
 | Workstream | Status |
 |---|---|
-| 2×/hour objective and definitions | LOCKED |
-| Continuity, operating rules and machine-readable state | COMMITTED |
-| Previous H2X code validation | PASS: 11/11 tests |
-| Previous parent research suite | PASS: 48/48 tests |
-| Parent document checks | PASS |
+| Objective and hourly compounding definition | LOCKED |
+| Continuity + machine-readable mission state | COMMITTED |
+| H2X unit tests | PASS: 15/15 |
+| Parent research tests | PASS: 48/48 |
+| Required-document assertions | PASS |
 | Protected-path cleanup audit | PASS: 0 deletion candidates |
-| Public Binance data-only API host | Configured as primary |
-| Hourly collector workflow | ACTIVE; first scheduled snapshot pending |
+| Public-data endpoint host | Configured: data-api.binance.vision first |
+| Candle-integrity validation | PASS: closed candles, minute grid, exact close-time, duplicate and gap checks |
+| Hourly market-watch workflow | ACTIVE; first scheduled run pending |
 | Historical data integrity | NOT STARTED |
-| H2X strategy backtest / out-of-sample edge | NOT STARTED / NOT ESTABLISHED |
+| H2X strategy backtest | NOT STARTED |
+| Out-of-sample trading edge | NOT ESTABLISHED |
 | Forward paper trading | NOT STARTED |
 | Live trading | DISABLED |
 
-## Latest verified workflow evidence
+## Latest code validation
 
-- [50206722229](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229): H2X 11/11 and parent 48/48 tests passed; docs and protected-path checks passed.
-- [50206916353](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206916353): documentation/continuity-sync smoke run succeeded.
-- Prior failures and fixes are retained in dated execution logs.
+[GitHub Actions run 50207147238](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50207147238) completed **SUCCESS** on commit 46362e2e89f03e06f67f0ce9a9b2a956dc4a3f00.
 
-## Current hardening change (CI pending)
+Evidence:
+- H2X tests: 15/15 passed.
+- Parent deterministic tests: 48/48 passed.
+- Parent + H2X document checks: passed.
+- Protected-path audit: 0 deletion candidates.
+- Scheduled H2X workflow file is included in main smoke CI watched paths and its cron / collector / write permission markers are checked.
+- Earlier failed runs remain in dated execution logs; no history was erased.
 
-Collector ab ek valid data set ke liye:
-- 60 fully closed one-minute candles maangta hai.
-- UTC minute-grid alignment verify karta hai.
-- Expected one-minute closeTime verify karta hai.
-- Duplicate timestamps reject karta hai.
-- Missing/out-of-order minute intervals reject karta hai.
-- Binance's documented public market-data-only host data-api.binance.vision ko primary rakhta hai.
+## Live Binance metadata check
 
-Smoke CI ab scheduled workflow YAML ko bhi watched paths aur required-file checks mein include karta hai. Is commit ka complete rerun pending hai; new tests pass hone se pehle hardening ko verified nahi maana jayega.
+Current Spot metadata query in this session showed BTCUSDT, ETHUSDT, BNBUSDT and SOLUSDT as TRADING / Spot-enabled, each with a 5 USDT minimum-notional filter. Filters are time-sensitive and must be queried again before any future order. At 10 USDT capital, notional size, actual account fees, spread and stop distance require a strict combined risk test.
 
-## Binance Spot constraints checked this session
+Official fee-page reference checked on 18-Dec-2026: regular Spot maker/taker 0.10%/0.10%; eligible BNB-discount column 0.075%/0.075%. Actual account tier and discount eligibility are not verified.
 
-BTCUSDT, ETHUSDT, BNBUSDT and SOLUSDT metadata showed TRADING / Spot-enabled and 5 USDT minimum notional for each. Ye time-sensitive pair filters hain; future order se pehle re-query mandatory. Isliye 10 USDT capital par notional, fees, spread aur stop distance ka combined risk test bahut strict rahega.
+## Zero-cost architecture
 
-## Zero-cost stack and caveats
-
-- Public GitHub repo + standard GitHub-hosted runners.
-- Binance unauthenticated public market-data REST API.
+- Public GitHub repository and standard GitHub-hosted runners.
+- Binance public, unauthenticated Spot market-data REST API.
 - Python standard library.
-- Small JSONL snapshot logs committed to Git.
-- No paid VPS, private runner, LLM API, local laptop or paid database in this phase.
+- Small daily JSONL snapshots persisted to Git.
+- No paid VPS, private runner, paid LLM API, local laptop dependency or paid database in this phase.
 
-GitHub scheduled runs delay/drop ho sakte hain; cron UTC minute 17 par hai. Public repositories mein 60 din repo activity na ho to scheduled workflows auto-disable ho sakte hain, isliye continuity check mein workflow active state verify karna mandatory hai.
+The schedule is UTC minute 17 to avoid top-of-hour congestion. GitHub warns that scheduled runs can be delayed or dropped, and public-repository cron can be disabled after 60 days without repository activity. Workflow active state must be rechecked during continuity handoff.
 
-## Next gate
+## Current blocker / next gate
 
-1. This commit's smoke CI must pass.
-2. First hourly H2X snapshot run and JSONL commit verify karo.
-3. At least 30 days market-data coverage, missing rows, schema and execution costs evaluate karo.
-4. Historical data integrity and preregistered baseline tests build karo.
+The scheduled hourly collector is active, but **no successful scheduled snapshot or persisted JSONL market-data record has yet been verified**. Smoke CI proves code/tests, not live market-data collection.
 
-No scheduled market snapshot is claimed yet. No private account or exchange order access has been used.
+Next:
+1. Verify the first scheduled H2X hourly run and data commit.
+2. Confirm four symbols are complete, fresh and gap-free.
+3. Start 30-day observation only after a successful initial sample.
+4. Acquire historical datasets with manifests, checksums and timestamp normalization.
+5. Run cost-aware baselines and untouched out-of-sample validation.
+
+No Binance private account balance has been verified. No orders have been placed. Live trading remains disabled.

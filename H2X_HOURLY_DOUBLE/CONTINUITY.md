@@ -1,6 +1,6 @@
 # H2X Mission Continuity Anchor
 
-**Checkpoint:** H2X-CP-0004
+**Checkpoint:** H2X-CP-0005
 **Date:** 2026-12-18
 **Canonical repository:** manish91082-coder/aists-btcusdt-research-runner
 **Canonical folder:** H2X_HOURLY_DOUBLE/
@@ -69,7 +69,17 @@ This is an objective, not a market guarantee. No known trading process can guara
 - Main smoke workflow now watches the H2X hourly workflow file itself and validates its cron, write permission and collector reference.
 - These additions are committed under H2X-CP-0004; the CI rerun is pending. Do not mark the added checks as passed until a successful run is confirmed.
 
-## 4. Execution state at CP-0004
+## 3F. Candle-integrity gate passed
+- Run [50207147238](https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50207147238) completed SUCCESS on commit 46362e2e89f03e06f67f0ce9a9b2a956dc4a3f00.
+- H2X test suite: 15/15 PASS.
+- Parent research deterministic tests: 48/48 PASS.
+- Required document assertions and protected-path audit passed; 0 deletion candidates.
+- Collector now rejects off-grid 1m timestamps, incorrect candle close-times, duplicate timestamps and missing/out-of-order candle intervals.
+- Main smoke CI includes the scheduled H2X workflow path and validates its cron, write permission and collector reference.
+- The separate scheduled market-data workflow is active, but first successful snapshot and JSONL commit have not yet been verified.
+- No private account access or orders.
+
+## 4. Execution state at CP-0005
 - Live trading: DISABLED.
 - Private Binance credentials: NOT PRESENT / NOT REQUESTED.
 - Order placement: NOT IMPLEMENTED.

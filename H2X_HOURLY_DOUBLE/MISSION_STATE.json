@@ -1,7 +1,7 @@
 {
   "project_id": "H2X_HOURLY_DOUBLE",
   "project_name": "Binance 10 USDT Hourly Double Capital Research Mission",
-  "checkpoint_id": "H2X-CP-0004",
+  "checkpoint_id": "H2X-CP-0005",
   "checkpoint_date": "2026-12-18",
   "canonical_repository": "manish91082-coder/aists-btcusdt-research-runner",
   "canonical_path": "H2X_HOURLY_DOUBLE/",
@@ -46,7 +46,9 @@
     "out_of_sample_validation": "NOT_STARTED",
     "forward_paper_validation": "NOT_STARTED",
     "strategy_edge": "NOT_ESTABLISHED",
-    "live_pilot": "NOT_AUTHORIZED"
+    "live_pilot": "NOT_AUTHORIZED",
+    "snapshot_collector_unit_validation": "PASS_15_OF_15",
+    "scheduled_market_snapshot": "PENDING"
   },
   "infrastructure": {
     "preferred_resources": [
@@ -61,19 +63,19 @@
     "public_market_data_primary_host": "https://data-api.binance.vision"
   },
   "latest_checkpoint": {
-    "phase": "P1_PUBLIC_MARKET_DATA_INTEGRITY",
-    "next_action": "Verify the expanded CI suite after strict candle gap/duplicate/close-time validation; then verify the first scheduled public JSONL snapshot.",
+    "phase": "P1_PUBLIC_MARKET_DATA_INTEGRITY_VERIFIED",
+    "next_action": "Verify first scheduled public hourly snapshot and Git persistence; then start the 30-day observation window and historical archive integrity research.",
     "last_successful_market_snapshot": null,
     "last_successful_workflow_run": {
-      "run_id": 50206722229,
-      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50206722229",
+      "run_id": 50207147238,
+      "url": "https://github.com/manish91082-coder/aists-btcusdt-research-runner/actions/runs/50207147238",
       "result": "success",
-      "commit_sha": "9f4d70a0cc4f0f860a553aca294f3e0737a550d1",
-      "h2x_unit_tests": "11/11 passed",
-      "parent_deterministic_tests": "48 passed",
-      "protected_path_audit": "0 deletion candidates"
+      "commit_sha": "46362e2e89f03e06f67f0ce9a9b2a956dc4a3f00",
+      "h2x_unit_tests": "15/15 passed",
+      "parent_tests": "48/48 passed",
+      "cleanup_deletion_candidates": 0
     },
-    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-candle-integrity-hardening.md"
+    "last_execution_log": "H2X_HOURLY_DOUBLE/execution_logs/2026-12-18-h2x-candle-integrity-ci-success-50207147238.md"
   },
   "ci_history": [
     {
@@ -129,6 +131,7 @@
     "require_minute_grid_alignment": true,
     "require_exact_close_time": true,
     "reject_duplicate_timestamps": true,
-    "reject_gaps_or_out_of_order": true
+    "reject_gaps_or_out_of_order": true,
+    "unit_validation": "PASS"
   }
 }
